@@ -18,8 +18,6 @@ jobs:
 
       - name: Run API and UI tests
         uses: cypress-io/github-action@v6
-        with:
-          browser: chrome
 
       - name: Upload screenshots on failure
         if: failure()
