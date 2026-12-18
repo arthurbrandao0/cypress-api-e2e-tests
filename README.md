@@ -1,94 +1,52 @@
+# Cypress API + E2E Tests
 
-# Projeto de Testes Automatizados com Cypress
+[![Cypress tests](https://github.com/arthurbrandao0/cypress-api-e2e-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/arthurbrandao0/cypress-api-e2e-tests/actions/workflows/tests.yml)
 
-Este projeto realiza testes automatizados E2E (End-to-End) para o **Frontend** e **API** do sistema **Serverest** a fim de demonstração.
+Test automation with **Cypress** for [ServeRest](https://serverest.dev), a public demo store with a REST API and a web front end.
 
----
+| Layer | Target | What is covered |
+|-------|--------|-----------------|
+| **API** | https://serverest.dev | Login (token, wrong password, missing field), users (create, get, duplicate email, delete), products (admin create, 401 without token, 403 for regular users) |
+| **UI (E2E)** | https://front.serverest.dev | Login (regular user, admin, special-character password, invalid credentials), sign up, search a product and add it to the shopping list |
 
-## Objetivo
+## Highlights
 
-Automatizar cenários de testes E2E para:
+- **Every test creates its own data.** Users and products are created through the API with unique emails and names, so tests do not depend on accounts that may disappear.
+- **API to prepare, UI to verify.** The shopping list test creates the product through the API as admin, then checks the user flow in the browser and deletes the product at the end.
+- **Page Objects** keep selectors in one place (`cypress/pages`).
+- **Custom commands** for the common API steps (`cy.apiCreateUser`, `cy.apiLogin`, `cy.apiCreateProduct`).
+- **CI on GitHub Actions** for every push and pull request, with screenshots uploaded when a test fails.
 
-- Frontend: [https://front.serverest.dev/](https://front.serverest.dev/) (3 cenários)
-- API: [https://serverest.dev/](https://serverest.dev/) (3 cenários)
+## Project structure
 
----
-
-## Estrutura do Projeto
-
-```plaintext
-cypress-challenge/
-├── cypress/
-│   ├── e2e/                     # Testes automatizados
-│   │   ├── frontend/            # Testes E2E do frontend
-│   │   └── api/                 # Testes da API
-│   ├── fixtures/                # Dados de usuários
-│   ├── support/                 # Comandos personalizados
-│   └── cypress.config.js        # Configurações do Cypress
-├── package.json                 # Dependências e scripts
-├── README.md                    # Documentação do projeto
-└── .gitignore                   # Arquivos a serem ignorados
+```
+cypress/
+├── e2e/
+│   ├── api/                # API tests
+│   │   ├── login.cy.js
+│   │   ├── users.cy.js
+│   │   └── products.cy.js
+│   └── ui/                 # Browser tests
+│       ├── login.cy.js
+│       ├── signup.cy.js
+│       └── shopping-list.cy.js
+├── pages/                  # Page Objects
+└── support/
+    ├── commands.js         # API shortcuts used to prepare data
+    └── factories.js        # Unique test data (users, products)
+cypress.config.js           # baseUrl (UI) and apiUrl (API)
+.github/workflows/tests.yml
 ```
 
----
+## How to run
 
-## Pré-requisitos
-
-- **Node.js** instalado (versão 14 ou superior)
-- **Cypress** instalado globalmente ou como dependência do projeto
-- **Git** para versionamento do código
-
----
-
-## Instalação
-
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/arthurbrandao0/cypress-challenge.git
-   cd cypress-challenge
-   ```
-
-2. Instale as dependências:
-
-   ```bash
-   npm install
-   ```
-
----
-
-## Execução dos Testes
-
-### Executar Todos os testes
+Requirements: Node.js 20+.
 
 ```bash
-npx cypress run
-```
+npm install
 
-### Executar somente Testes do Frontend
-
-```bash
-npx cypress run --spec "cypress/e2e/frontend/*.cy.js"
-```
-
-### Executar somente Testes da API
-
-```bash
-npx cypress run --spec "cypress/e2e/api/*.cy.js"
-```
-
-### Executar o Cypress no Modo Interativo
-
-```bash
-npx cypress open
-```
-
----
-
-## Comandos Personalizados
-
-Caso precise criar comandos customizados, utilize o arquivo:
-
-```plaintext
-cypress/support/commands.js
+npm test            # all tests, headless
+npm run test:api    # API only
+npm run test:ui     # UI only
+npm run cy:open     # interactive mode
 ```

@@ -1,14 +1,15 @@
 {
-  "name": "cypress-challenge",
+  "name": "cypress-api-e2e-tests",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API and E2E test automation with Cypress for the ServeRest demo app",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cypress run",
+    "test:api": "cypress run --spec \"cypress/e2e/api/**/*.cy.js\"",
+    "test:ui": "cypress run --spec \"cypress/e2e/ui/**/*.cy.js\"",
+    "cy:open": "cypress open"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "devDependencies": {
     "cypress": "^13.17.0"
   }
