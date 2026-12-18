@@ -1,3 +1,4 @@
+import { API_URL } from '../../support/api';
 import { newUser } from '../../support/factories';
 
 describe('API - Login', () => {
@@ -10,7 +11,7 @@ describe('API - Login', () => {
   });
 
   it('returns a Bearer token for valid credentials', () => {
-    cy.request('POST', `${Cypress.env('apiUrl')}/login`, {
+    cy.request('POST', `${API_URL}/login`, {
       email: user.email,
       password: user.password,
     }).then((response) => {
@@ -23,7 +24,7 @@ describe('API - Login', () => {
   it('returns 401 for a wrong password', () => {
     cy.request({
       method: 'POST',
-      url: `${Cypress.env('apiUrl')}/login`,
+      url: `${API_URL}/login`,
       body: { email: user.email, password: 'wrong-password' },
       failOnStatusCode: false,
     }).then((response) => {
@@ -35,7 +36,7 @@ describe('API - Login', () => {
   it('returns 400 when the email is missing', () => {
     cy.request({
       method: 'POST',
-      url: `${Cypress.env('apiUrl')}/login`,
+      url: `${API_URL}/login`,
       body: { password: user.password },
       failOnStatusCode: false,
     }).then((response) => {

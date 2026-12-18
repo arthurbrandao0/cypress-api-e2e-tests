@@ -8,7 +8,4 @@ module.exports = defineConfig({
     retries: { runMode: 1, openMode: 0 },
     video: false,
   },
-  env: {
-    apiUrl: 'https://serverest.dev',
-  },
 });

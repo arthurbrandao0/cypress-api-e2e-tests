@@ -1,6 +1,7 @@
+import { API_URL } from '../../support/api';
 import { newProduct, newUser } from '../../support/factories';
 
-const productsUrl = () => `${Cypress.env('apiUrl')}/produtos`;
+const productsUrl = `${API_URL}/produtos`;
 
 describe('API - Products', () => {
   let adminToken;
@@ -24,7 +25,7 @@ describe('API - Products', () => {
   it('admin creates a product', () => {
     cy.request({
       method: 'POST',
-      url: productsUrl(),
+      url: productsUrl,
       headers: { Authorization: adminToken },
       body: newProduct(),
     }).then((response) => {
@@ -37,7 +38,7 @@ describe('API - Products', () => {
   it('returns 401 without a token', () => {
     cy.request({
       method: 'POST',
-      url: productsUrl(),
+      url: productsUrl,
       body: newProduct(),
       failOnStatusCode: false,
     }).then((response) => {
@@ -48,7 +49,7 @@ describe('API - Products', () => {
   it('returns 403 when a regular user tries to create a product', () => {
     cy.request({
       method: 'POST',
-      url: productsUrl(),
+      url: productsUrl,
       headers: { Authorization: userToken },
       body: newProduct(),
       failOnStatusCode: false,

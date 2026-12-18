@@ -32,9 +32,10 @@ cypress/
 │       └── shopping-list.cy.js
 ├── pages/                  # Page Objects
 └── support/
+    ├── api.js              # API base URL
     ├── commands.js         # API shortcuts used to prepare data
     └── factories.js        # Unique test data (users, products)
-cypress.config.js           # baseUrl (UI) and apiUrl (API)
+cypress.config.js           # baseUrl of the web app
 .github/workflows/tests.yml
 ```
 

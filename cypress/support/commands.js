@@ -1,10 +1,9 @@
+import { API_URL } from './api';
 // API shortcuts used by the tests to prepare data quickly.
-
-const apiUrl = () => Cypress.env('apiUrl');
 
 // Creates a user and returns the user data with its id.
 Cypress.Commands.add('apiCreateUser', (user) => {
-  return cy.request('POST', `${apiUrl()}/usuarios`, user).then((response) => {
+  return cy.request('POST', `${API_URL}/usuarios`, user).then((response) => {
     expect(response.status).to.eq(201);
     return { ...user, id: response.body._id };
   });
@@ -12,7 +11,7 @@ Cypress.Commands.add('apiCreateUser', (user) => {
 
 // Logs in through the API and returns the "Bearer ..." token.
 Cypress.Commands.add('apiLogin', (email, password) => {
-  return cy.request('POST', `${apiUrl()}/login`, { email, password }).then((response) => {
+  return cy.request('POST', `${API_URL}/login`, { email, password }).then((response) => {
     expect(response.status).to.eq(200);
     return response.body.authorization;
   });
@@ -23,7 +22,7 @@ Cypress.Commands.add('apiCreateProduct', (token, product) => {
   return cy
     .request({
       method: 'POST',
-      url: `${apiUrl()}/produtos`,
+      url: `${API_URL}/produtos`,
       headers: { Authorization: token },
       body: product,
     })
@@ -36,7 +35,7 @@ Cypress.Commands.add('apiCreateProduct', (token, product) => {
 Cypress.Commands.add('apiDeleteProduct', (token, productId) => {
   cy.request({
     method: 'DELETE',
-    url: `${apiUrl()}/produtos/${productId}`,
+    url: `${API_URL}/produtos/${productId}`,
     headers: { Authorization: token },
   });
 });
